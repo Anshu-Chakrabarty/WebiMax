@@ -136,7 +136,12 @@
         
         .hero {
             padding-top: 68px;
-            background: linear-gradient(160deg, #0d2045 0%, #0b1e3d 45%, #132d5a 100%);
+            background-image: 
+                linear-gradient(160deg, rgba(5, 15, 40, 0.75) 0%, rgba(10, 25, 65, 0.70) 50%, rgba(15, 35, 80, 0.72) 100%),
+                url('hero_bg.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
             position: relative;
             overflow: hidden;
         }
@@ -935,7 +940,7 @@
         
         .testimonials-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 1.5rem;
         }
         
@@ -986,7 +991,90 @@
             color: var(--navy);
             margin-left: 3px;
         }
-        /* ─── FOUNDER ─── */
+        /* ─── VIDEO MODAL ─── */
+
+        .video-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: fadeInOverlay 0.2s ease;
+        }
+
+        .video-modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .video-modal-inner {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+            animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.88); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .video-modal-inner video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .video-modal-close {
+            position: absolute;
+            top: -44px;
+            right: 0;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: #fff;
+            font-size: 1.6rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
+            line-height: 1;
+        }
+
+        .video-modal-close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        @media (max-width: 900px) {
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 580px) {
+            .video-modal-close {
+                top: -40px;
+                right: 0;
+            }
+        }
+
+
         
         .founder-section {
             background: #fff;
@@ -1232,6 +1320,9 @@
             .testimonials-grid {
                 grid-template-columns: 1fr;
             }
+            .video-thumb {
+                aspect-ratio: 16/9;
+            }
             .founder-card {
                 grid-template-columns: 1fr;
             }
@@ -1272,7 +1363,7 @@
     <!-- NAVBAR -->
     <nav class="navbar">
         <a class="navbar-logo" href="#">
-            <img src="https://repman.webimax.com/images/webimax-logo.png" alt="WebiMax" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" />
+            <img src="WebiMax_Logo-Digital.png" alt="WebiMax" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" />
             <span style="display:none; font-weight:800; font-size:1.2rem; color:#0b1e3d; letter-spacing:-0.03em;">WebiMax</span>
         </a>
         <div class="navbar-right">
@@ -1378,11 +1469,11 @@
         <div class="trust-strip-inner">
             <div class="trust-label">Rated the Best Reputation Management Service For Over 17 Years</div>
             <div class="trust-logos">
-                <div class="trust-logo-item"><img src="https://repman.webimax.com/images/logo-usnews.png" alt="U.S. News & World Report" /></div>
-                <div class="trust-logo-item"><img src="https://repman.webimax.com/images/logo-clutch.png" alt="Clutch" /></div>
-                <div class="trust-logo-item"><img src="https://repman.webimax.com/images/logo-newsweek.png" alt="Newsweek" /></div>
-                <div class="trust-logo-item"><img src="https://repman.webimax.com/images/logo-upcity.png" alt="UpCity" /></div>
-                <div class="trust-logo-item"><img src="https://repman.webimax.com/images/logo-business.png" alt="Business.com" /></div>
+                <div class="trust-logo-item"><img src="us_news.png" alt="U.S. News & World Report" /></div>
+                <div class="trust-logo-item"><img src="clutch.png" alt="Clutch" /></div>
+                <div class="trust-logo-item"><img src="newsweek.png" alt="Newsweek" /></div>
+                <div class="trust-logo-item"><img src="upcity.png" alt="UpCity" /></div>
+                <div class="trust-logo-item"><img src="business.png" alt="Business.com" /></div>
             </div>
         </div>
     </div>
@@ -1591,14 +1682,23 @@
             <p class="section-sub" style="margin-bottom:2rem;">Trusted by teams that care about their reputation. Hear directly from our clients.</p>
 
             <div class="testimonials-grid fade-up">
-                <div class="video-thumb">
-                    <img src="https://repman.webimax.com/images/video-thumb-1.png" alt="Client testimonial 1" onerror="this.style.display='none'" />
+                <!-- Video 1 -->
+                <div class="video-thumb" data-video="https://lp.webimax.com/hubfs/Rep%20Man%20Testimonial%20-%20Jonny%20Fairplay.mp4" data-poster="https://lp.webimax.com/hs-fs/hubfs/video-poster-fairplay01.jpg?width=1920&name=video-poster-fairplay01.jpg">
+                    <img src="https://lp.webimax.com/hs-fs/hubfs/video-poster-fairplay01.jpg?width=720" alt="Jonny Fairplay Testimonial" onerror="this.style.display='none'" />
                     <div class="play-btn">
                         <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                     </div>
                 </div>
-                <div class="video-thumb">
-                    <img src="https://repman.webimax.com/images/video-thumb-2.png" alt="Client testimonial 2" onerror="this.style.display='none'" />
+                <!-- Video 2 -->
+                <div class="video-thumb" data-video="https://lp.webimax.com/hubfs/Marketing%20Testimonial%20-%20Giadzy.mp4" data-poster="https://lp.webimax.com/hs-fs/hubfs/poster-giadzy02-2.jpg?width=1920&name=poster-giadzy02-2.jpg">
+                    <img src="https://lp.webimax.com/hs-fs/hubfs/poster-giadzy02-2.jpg?width=720" alt="Giadzy Testimonial" onerror="this.style.display='none'" />
+                    <div class="play-btn">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </div>
+                </div>
+                <!-- Video 3 -->
+                 <div class="video-thumb" data-video="https://lp.webimax.com/hubfs/Marketing%20Testimonial%20-%20Alex%20Boylan.mp4" data-poster="https://lp.webimax.com/hs-fs/hubfs/poster-boylan01-2.jpg?width=1920&name=poster-boylan01-2.jpg">
+                    <img src="https://lp.webimax.com/hs-fs/hubfs/poster-boylan01-2.jpg?width=720" alt="Alex Boylan Testimonial" onerror="this.style.display='none'" />
                     <div class="play-btn">
                         <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                     </div>
@@ -1618,7 +1718,7 @@
                         to develop a complex strategy for your campaign or to provide resolution for your concerns, I want to be the one to help."
                     </blockquote>
                     <div class="founder-info">
-                        <img src="https://repman.webimax.com/images/founder-ken.jpg" alt="Ken Wisnefski" onerror="this.style.display='none'" />
+                        <img src="Ken2.jpg" alt="Ken Wisnefski" onerror="this.style.display='none'" />
                         <div>
                             <div class="founder-name">Ken Wisnefski</div>
                             <div class="founder-meta">Founder &nbsp;•&nbsp; Est. 2008 &nbsp;•&nbsp; 10,000+ Clients Served</div>
@@ -1626,7 +1726,7 @@
                     </div>
                 </div>
                 <div class="founder-photo-side">
-                    <img src="https://repman.webimax.com/images/founder-ken.jpg" alt="Ken Wisnefski" onerror="this.style.display='none'" />
+                    <img src="Ken2.jpg" alt="Ken Wisnefski" onerror="this.style.display='none'" />
                 </div>
             </div>
         </div>
@@ -1710,7 +1810,7 @@
         <div class="section-tag">Get Started</div>
         <div style="text-align:center;">
             <div style="margin-bottom:1.2rem; display:flex; justify-content:center;">
-                <img src="https://repman.webimax.com/images/webimax-logo.png" alt="WebiMax" style="height:38px; filter:brightness(0) invert(1) opacity(0.85);" onerror="this.style.display='none'" />
+                <img src="WebiMax_Logo-Digital.png" alt="WebiMax" style="height:38px; filter:brightness(0) invert(1) opacity(0.85);" onerror="this.style.display='none'" />
             </div>
             <h2 class="cta-title">Ready for a clean, confidential reputation strategy?</h2>
             <p class="cta-sub">Request your confidential strategy call and we'll outline discreet, actionable next steps tailored to your situation.</p>
@@ -1722,10 +1822,18 @@
     <!-- FOOTER -->
     <footer>
         <div class="footer-logo">
-            <img src="https://repman.webimax.com/images/webimax-logo.png" alt="WebiMax" />
+            <img src="WebiMax_Logo-Digital.png" alt="WebiMax" />
         </div>
         <p class="footer-copy">© 2026 WebiMax. All rights reserved.</p>
     </footer>
+
+    <!-- VIDEO MODAL -->
+    <div class="video-modal-overlay" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player">
+        <div class="video-modal-inner">
+            <button class="video-modal-close" id="videoModalClose" aria-label="Close video">&times;</button>
+            <video id="modalVideo" controls playsinline preload="none"></video>
+        </div>
+    </div>
 
     <script>
         // FAQ toggle
@@ -1755,6 +1863,50 @@
         });
 
         document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // ─── VIDEO MODAL ───
+        const videoModal = document.getElementById('videoModal');
+        const modalVideo = document.getElementById('modalVideo');
+        const modalClose = document.getElementById('videoModalClose');
+
+        function openVideoModal(src, poster) {
+            modalVideo.src = src;
+            if (poster) modalVideo.poster = poster;
+            videoModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            modalVideo.play().catch(() => {});
+        }
+
+        function closeVideoModal() {
+            modalVideo.pause();
+            modalVideo.src = '';
+            videoModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Click on play button or video thumb
+        document.querySelectorAll('.video-thumb').forEach(thumb => {
+            thumb.addEventListener('click', function () {
+                const src = this.dataset.video;
+                const poster = this.dataset.poster || '';
+                if (src) openVideoModal(src, poster);
+            });
+        });
+
+        // Close button
+        modalClose.addEventListener('click', closeVideoModal);
+
+        // Click outside the video to close
+        videoModal.addEventListener('click', function (e) {
+            if (e.target === videoModal) closeVideoModal();
+        });
+
+        // Escape key to close
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+                closeVideoModal();
+            }
+        });
     </script>
 </body>
 
